@@ -171,3 +171,16 @@ body .frame #mcp-dialog {
     align-items: center;
   }
 }
+
+@font-face {
+  font-family: "Doit Jua";
+  src: url("./jua-ui.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body :is(h1, h2, h3, .brand, button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a, .nameplate, .menu-toggle) {
+  font-family: "Doit Jua", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-weight: 400;
+}

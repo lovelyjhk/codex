@@ -58,3 +58,221 @@ dialog h2{font-size:1.85rem}
 dialog .close{position:absolute;right:14px;top:1px;border:0;background:transparent;font-size:1.7rem;color:var(--ink);line-height:1;padding:.45rem}
 @media(max-width:680px){.intro,.more,#challenge-list{grid-template-columns:1fr}.intro{gap:1.2rem}.header{align-items:start;padding-block:14px}.header nav{justify-content:flex-end;gap:.38rem .75rem}.section-head{flex-wrap:wrap;gap:.3rem}.challenge-actions>.button{flex-grow:1}.footer{align-items:start}.brand{white-space:nowrap}.coach{padding:.8rem}}
 @media(prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
+
+/* Reader landing page. The picture, title and launch button stay in one compact panel on phones. */
+.reader-home {
+  --ink: #50243e;
+  --muted: #73516a;
+  --accent: #8c3b67;
+  --paper: #fff4f6;
+  --line: #e7a9bd;
+  color: var(--ink);
+  background:
+    radial-gradient(circle, #e9adc2 1px, transparent 1.4px) 0 0 / 17px 17px,
+    #fff1f4;
+}
+
+.reader-home .brand { gap: .6rem; line-height: 1.1; }
+.reader-home .brand small {
+  display: block;
+  margin-top: .24rem;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #80566c;
+}
+
+.reader-home .mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 2.35rem;
+  color: #fff7ee;
+  background: #ae466f;
+  border: 2px solid #78334e;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #e39ab2;
+}
+
+.reader-home .header { min-height: 4.7rem; }
+.reader-home .header .home-desktop-nav { gap: .6rem; }
+.reader-home .home-menu { display: none; }
+
+.reader-home .book-hero {
+  position: relative;
+  align-items: center;
+  grid-template-columns: 1fr minmax(240px, 1.05fr);
+  gap: clamp(1rem, 4vw, 2.8rem);
+  padding: clamp(1.25rem, 4vw, 2.85rem);
+  color: var(--ink);
+  background: #fff9f3;
+  border: 2px solid #a9587b;
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 #e9a7bb;
+}
+
+.reader-home .book-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  left: 1rem;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #eeb0c1 0 9px, #ffe3d8 9px 18px);
+}
+
+.reader-home .book-hero .book-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .5rem;
+  color: #844163;
+  font-size: .81rem;
+  font-weight: 850;
+  letter-spacing: .035em;
+}
+
+.reader-home .pixel-heart {
+  display: inline-block;
+  flex: none;
+  width: 17px;
+  height: 16px;
+  background: #b7446e;
+  clip-path: polygon(0 20%,20% 20%,20% 0,40% 0,40% 20%,60% 20%,60% 0,80% 0,80% 20%,100% 20%,100% 48%,80% 48%,80% 68%,60% 68%,60% 90%,40% 90%,40% 68%,20% 68%,20% 48%,0 48%);
+}
+
+.reader-home .book-hero h1 { margin: 0 0 .65rem; text-wrap: balance; color: #662543; }
+.reader-home .book-hero .hero-description { color: #63475b; max-width: 27ch; }
+.reader-home .book-hero .actions { display: flex; align-items: stretch; gap: .65rem; }
+.reader-home .book-hero .actions .primary { flex-basis: 100%; width: fit-content; max-width: 19rem; gap: .55rem; }
+.reader-home .book-hero .button { font-size: .88rem; }
+
+.reader-home .book-room-preview {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #fbd3dc;
+  border: 2px solid #934263;
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 #eeb0c4;
+}
+
+.reader-home .book-room-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.reader-home .room-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 1rem;
+  padding-inline: .4rem;
+  background: #fae0e9;
+  border-bottom: 1px solid #ab5278;
+}
+
+.reader-home .room-window-bar span {
+  width: 5px;
+  height: 5px;
+  background: #bc577a;
+  box-shadow: 1px 1px 0 #fff5f2;
+}
+
+.reader-home .challenge,
+.reader-home .week,
+.reader-home .more > div {
+  border-color: #dea2b6;
+  border-radius: 9px;
+  box-shadow: 3px 3px 0 #f4d0d9;
+}
+
+.reader-home .challenge { margin-top: 1.45rem; }
+.reader-home .challenge .prompt { background: #fff0f6; border-color: #bb5b84; }
+.reader-home .challenge .hint { background: #fff1dc; }
+.reader-home .challenge .section-head { gap: .3rem .8rem; }
+.reader-home .date { font-size: .75rem; }
+.reader-home .week #progress { background: #fce5ef; color: #67394e; padding: .1rem .42rem; border-radius: 3px; }
+.reader-home #progress-bar { accent-color: #97436f; }
+.reader-home .home-welcome {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: 1.3rem;
+  padding: .8rem;
+  background: #fff1db;
+  border: 1px dashed #c57493;
+  border-radius: 6px;
+}
+
+.reader-home .home-welcome .text-button { flex: none; margin: 0 0 2px auto; min-height: 44px; font-size: .82rem; }
+.reader-home .home-welcome p { font-size: .88rem; }
+.reader-home .home-welcome .muted { font-size: .75rem; }
+.reader-home .footer { padding-top: 1.2rem; }
+.reader-home #welcome { background: #fff8f1; border: 2px solid #a64e74; border-radius: 8px; box-shadow: 5px 5px 0 #d586a1; }
+
+@media (max-width: 760px) {
+  .header { flex-wrap: wrap; align-items: center; gap: .65rem; padding-block: .9rem; }
+  .header nav { justify-content: flex-start; gap: .55rem; }
+  .header nav a { min-height: 44px; }
+  .reader-home .wrap { width: min(480px, calc(100% - 28px)); }
+  .reader-home .header { position: relative; justify-content: space-between; flex-wrap: nowrap; min-height: 0; padding-block: .75rem; }
+  .reader-home .header .home-desktop-nav { display: none; }
+  .reader-home .home-menu { display: block; }
+  .reader-home .home-menu > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .44rem;
+    min-height: 44px;
+    padding: .32rem .65rem;
+    color: #5b2547;
+    background: #ffeaf3;
+    border: 2px solid #9a4971;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 #b87199;
+    font-size: .84rem;
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+  }
+  .reader-home .home-menu > summary::-webkit-details-marker { display: none; }
+  .reader-home .home-menu[open] > summary { background: #f1d8ef; box-shadow: inset 2px 2px 0 #71355930; }
+  .reader-home .menu-square { display: grid; grid-template-columns: repeat(2, 3px); grid-auto-rows: 3px; gap: 2px; }
+  .reader-home .menu-square i { display: block; background: currentColor; }
+  .reader-home .home-menu nav {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% - 2px);
+    right: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .65rem;
+    background: #fff8f4;
+    border: 2px solid #9a4971;
+    border-radius: 6px;
+    box-shadow: 3px 3px 0 #b87199;
+  }
+  .reader-home .home-menu nav a { min-width: 0; padding-inline: .3rem; font-size: .82rem; }
+  .reader-home .book-hero { display: flex; flex-direction: column; align-items: stretch; gap: .72rem; padding: .75rem; box-shadow: 4px 4px 0 #e9a7bb; }
+  .reader-home .book-room-preview { order: -1; margin: .1rem .05rem 0; }
+  .reader-home .book-room-preview img { aspect-ratio: 2.12; object-position: right 54%; }
+  .reader-home .room-window-bar { height: .72rem; }
+  .reader-home .book-hero-copy { padding: .22rem .1rem .08rem; }
+  .reader-home .book-hero .book-eyebrow { margin-bottom: .3rem; font-size: .72rem; }
+  .reader-home .book-hero h1 { margin-bottom: .3rem; font-size: clamp(1.95rem, 8.5vw, 2.7rem); letter-spacing: -.065em; line-height: 1.12; }
+  .reader-home .book-hero .hero-description { max-width: 33ch; color: #63475b; font-size: .79rem; line-height: 1.45; }
+  .reader-home .book-hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .75rem; }
+  .reader-home .book-hero .actions .primary { grid-column: 1 / -1; width: 100%; max-width: none; }
+  .reader-home .book-hero .button { min-height: 44px; padding: .4rem .3rem; font-size: .8rem; }
+  .reader-home .book-hero .primary { min-height: 48px; font-size: .91rem; }
+  .reader-home .challenge-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .reader-home .challenge-actions #copy { grid-column: 1 / -1; }
+  .reader-home .challenge-actions .button { min-width: 0; padding-inline: .4rem; font-size: .85rem; }
+  .reader-home .home-welcome { flex-wrap: wrap; }
+  .reader-home .home-welcome .text-button { margin-left: 0; }
+}
