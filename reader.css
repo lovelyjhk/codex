@@ -123,7 +123,8 @@ dialog .close{position:absolute;right:14px;top:1px;border:0;background:transpare
 .reader-home .book-hero .actions .primary { flex-basis: 100%; width: fit-content; max-width: 19rem; gap: .55rem; }
 .reader-home .book-hero .button { font-size: .88rem; }
 
-.reader-home .book-room-preview {
+.reader-home .book-room-preview,
+.room-window {
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -133,7 +134,8 @@ dialog .close{position:absolute;right:14px;top:1px;border:0;background:transpare
   box-shadow: 3px 4px 0 #eeb0c4;
 }
 
-.reader-home .book-room-preview img {
+.reader-home .book-room-preview img,
+.room-window img {
   display: block;
   width: 100%;
   height: auto;
@@ -142,7 +144,8 @@ dialog .close{position:absolute;right:14px;top:1px;border:0;background:transpare
   object-position: right center;
 }
 
-.reader-home .room-window-bar {
+.reader-home .room-window-bar,
+.room-window .room-window-bar {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -152,7 +155,8 @@ dialog .close{position:absolute;right:14px;top:1px;border:0;background:transpare
   border-bottom: 1px solid #ab5278;
 }
 
-.reader-home .room-window-bar span {
+.reader-home .room-window-bar span,
+.room-window .room-window-bar span {
   width: 5px;
   height: 5px;
   background: #bc577a;
@@ -301,4 +305,69 @@ body .mcp-page pre { background: #38243a; color: #fff5f2; }
   body .filters :is(input, select) { width: 100%; }
   body .mcp-page { padding-top: .9rem; }
   body .mcp-page > header { padding: .85rem; }
+}
+
+/* The practice index uses the same window frame and room scene as the reader home. */
+.practice-spotlight {
+  display: grid;
+  grid-template-columns: clamp(90px, 25vw, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.55rem, 2vw, 1rem);
+  margin: .8rem 0;
+  padding: .55rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  box-shadow: 2px 3px 0 var(--panel-shadow);
+}
+.practice-spotlight .room-window-bar { height: .72rem; }
+.practice-room-preview img {
+  height: clamp(68px, 10vw, 96px);
+  aspect-ratio: auto;
+  object-position: right 60%;
+}
+.practice-spotlight h2 { margin: 0 0 .2rem; font-size: clamp(1rem, 2.5vw, 1.45rem); }
+.practice-spotlight .button { min-height: 44px; padding: .3rem .48rem; gap: .35rem; }
+.practice-actions { margin-top: .8rem; }
+.practice-workroom {
+  margin-top: 1.5rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  background: var(--surface-tint);
+  box-shadow: 2px 3px 0 var(--panel-shadow);
+}
+.practice-workroom h2 { margin-top: 0; }
+.workroom-exercises {
+  display: grid;
+  gap: .38rem;
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0 0;
+}
+.workroom-exercises li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3rem .8rem;
+  padding: .42rem .55rem;
+  scroll-margin-top: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.workroom-exercises li:target { border-color: var(--accent); }
+.workroom-exercises li code {
+  margin: 0;
+  padding: .05rem .25rem;
+  border-radius: 3px;
+  background: var(--surface-tint);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .practice-intro { font-size: .88rem; }
+  .practice-actions { gap: .45rem; }
+  .practice-actions .button { min-height: 44px; padding: .34rem .45rem; font-size: .8rem; }
+  .practice-spotlight .button { font-size: .88rem; }
 }
