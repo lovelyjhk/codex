@@ -1,0 +1,66 @@
+#practice-progress {
+  margin-top: .7rem;
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.recipe > ul:has(> .practice-completion-row) {
+  margin-block: .65rem;
+  padding: 0;
+}
+
+:is(.recipe > ul, .workroom-exercises) > .practice-completion-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title id completion";
+  align-items: center;
+  justify-content: normal;
+  gap: .15rem .55rem;
+  padding: .28rem .4rem;
+}
+
+.practice-completion-row > span {
+  grid-area: title;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main .practice-completion-row > code {
+  grid-area: id;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.practice-completion {
+  grid-area: completion;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .38rem;
+  padding: .23rem .52rem;
+  border: 1px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: var(--pixel-light);
+  color: var(--pixel-ink);
+  font-size: .86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.practice-completion:has(input:checked) { background: var(--pixel-face); }
+
+.practice-completion input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--pixel-primary);
+  cursor: inherit;
+}
+
+@media (max-width: 600px) {
+  :is(.recipe > ul, .workroom-exercises) > .practice-completion-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title completion" "id completion";
+  }
+}
