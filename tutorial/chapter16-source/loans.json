@@ -1,0 +1,6 @@
+{
+  "loans": [
+    {"loan_id": "EQ-014", "equipment": "회의용 마이크", "status_code": "PENDING"},
+    {"loan_id": "EQ-021", "equipment": "발표용 리모컨", "status_code": "APPROVED"}
+  ]
+}

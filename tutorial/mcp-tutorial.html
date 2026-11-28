@@ -50,9 +50,10 @@
 <main class="mcp-page" id="content">
   <header>
     <a href="../">Do it! 독자 자료실</a>
-    <h1>Do it! 예제로 내 MCP 만들기</h1>
+    <h1>16장 Do it! 예제로 내 MCP 만들기</h1>
     <p class="mcp-lead">“회의용 마이크를 지금 빌릴 수 있나요?” 코덱스에 이 질문을 던지면, 내 실습 폴더의 대여 기록과 승인 규칙을 조회해 답과 근거를 함께 돌려주는 도구를 만듭니다.</p>
     <nav class="mcp-toc" aria-label="이 페이지의 실습 단계">
+      <a href="../practice/#chapter16">16장 전체 실습</a>
       <a href="#prepare">자료 받기</a>
       <a href="#build">프롬프트 입력</a>
       <a href="#verify">결과 확인</a>
@@ -64,6 +65,8 @@
     <h2>실습 폴더를 준비합니다</h2>
     <p>MCP는 코덱스가 정해진 도구에 질문하고 결과를 받는 연결 규격입니다. 이 예제에서는 도구 하나가 장비 대여 상태를 읽어 줍니다.</p>
     <p>빈 실습 폴더에 두 합성 자료를 내려받으세요. Node.js와 Codex CLI를 실행할 수 있는 Windows PowerShell에서 그 폴더를 열고 <code>codex</code>를 실행합니다.</p>
+    <p>명령을 따라가며 실제 결과를 보려면 테스트한 소스를 함께 받으세요. 압축을 푼 폴더에서 Node.js 24로 <code>npm.cmd ci</code>와 <code>npm.cmd run check</code>를 실행합니다.</p>
+    <div class="actions"><a class="button border" href="chapter16-starter.zip" download>16장 실습 소스 ZIP 받기</a><a class="button border" href="https://github.com/lovelyjhk/codex/tree/main/tutorial/chapter16-source">GitHub 소스 열기</a></div>
     <ul class="mcp-downloads">
       <li><a href="loans.json" download>대여 기록 받기</a><span><code>loans.json</code>, 대여 번호·장비·승인 코드</span></li>
       <li><a href="equipment-rules.json" download>승인 규칙 받기</a><span><code>equipment-rules.json</code>, 코드별 대여 가능 여부</span></li>
@@ -76,7 +79,7 @@
     <div class="mcp-code-title"><strong>코덱스에 입력할 프롬프트</strong><button type="button" data-copy="build-prompt" hidden>복사</button></div>
     <pre id="build-prompt"><code>현재 폴더의 loans.json과 equipment-rules.json으로 장비 대여 상태를 조회하는 읽기 전용 MCP 실습을 만들어 줘.
 
-- Node.js ESM으로 server.mjs, check.mjs, package.json을 만들어 줘. 패키지는 @modelcontextprotocol/sdk 1.27.1과 zod 3.25.76을 사용해 줘.
+- Node.js ESM으로 server.mjs, check.mjs, package.json을 만들어 줘. 패키지는 @modelcontextprotocol/sdk 1.30.0과 zod 3.25.76을 사용해 줘.
 - server.mjs는 MCP SDK의 McpServer와 StdioServerTransport를 사용해 줘. 도구 이름은 get_equipment_loan이고 문자열 loan_id를 받아.
 - 두 파일은 server.mjs가 있는 폴더에서 고정 파일명으로 읽어 줘. 대여 번호를 정확히 일치시켜 검색하고, 대여 기록의 status_code를 승인 규칙에 연결해 줘.
 - 기록이 있으면 found, loan_id, equipment, status, can_loan, next_action, sources를 반환해 줘. sources에는 참조한 파일명을 넣어 줘. 기록이 없으면 found: false와 안내를 반환해 줘.

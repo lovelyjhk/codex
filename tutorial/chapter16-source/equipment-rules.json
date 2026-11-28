@@ -1,0 +1,6 @@
+{
+  "statuses": {
+    "PENDING": {"label": "승인 대기", "can_loan": false, "next_action": "관리자 승인 확인"},
+    "APPROVED": {"label": "승인 완료", "can_loan": true, "next_action": "수령 장소 확인"}
+  }
+}
