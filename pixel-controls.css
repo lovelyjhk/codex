@@ -180,7 +180,42 @@ body .frame #mcp-dialog {
   font-display: swap;
 }
 
-body :is(h1, h2, h3, .brand, button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a, .nameplate, .menu-toggle) {
+body :is(h1, h2, h3, .brand, button, .button, [role="button"]) {
   font-family: "Doit Jua", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
   font-weight: 400;
+}
+
+@font-face {
+  font-family: "Mulmaru";
+  src: url("./mulmaru.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+body :is(.header nav a, .reader-home .home-menu > summary, .chapter-tabs a, .mcp-page .mcp-toc a) {
+  font-family: "Mulmaru", "Doit Jua", "Malgun Gothic", sans-serif;
+  font-size: .78rem;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+body :is(.chapter-tabs a, .mcp-page .mcp-toc a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: .28rem .54rem;
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: linear-gradient(var(--pixel-light) 0 24%, var(--pixel-face) 24%);
+  box-shadow: 2px 2px 0 var(--pixel-depth);
+  color: var(--pixel-ink);
+  text-decoration: none;
+}
+
+body .mcp-page .button.primary { color: var(--pixel-primary-ink); }
+
+@media (max-width: 680px) {
+  body :is(.chapter-tabs a, .mcp-page .mcp-toc a) { min-height: 44px; }
 }

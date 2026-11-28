@@ -41,6 +41,11 @@ body :is(.primary, .intro .primary, .frame .sidebar nav .active) {
 }
 
 .frame {
+  --pixel-edge: var(--theme-control);
+  --pixel-depth: var(--theme-shadow);
+  --pixel-ink: var(--theme-strong);
+  --pixel-face: var(--theme-tint);
+  --pixel-light: var(--theme-field);
   --pixel-primary: var(--accent);
   --pixel-primary-ink: var(--accent-fg);
 }
@@ -52,12 +57,12 @@ body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a,
 
 body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a):active:not(:disabled),
 body :is(button[aria-pressed="true"], .sidebar nav .active, .lesson[aria-current="true"]) {
-  box-shadow: inset 2px 2px 0 #71355930;
+  box-shadow: inset 2px 2px 0 var(--theme-shadow-faint);
 }
 
 body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a):focus-visible,
 body :is(input, select, textarea, summary):focus-visible {
-  outline: 3px solid #377471;
+  outline: 3px solid var(--theme-focus);
   outline-offset: 3px;
 }
 
@@ -66,7 +71,7 @@ body button:disabled {
 }
 
 body :is(.lesson[aria-current="true"], #complete[aria-pressed="true"]) {
-  background: #f3e7fa;
+  background: var(--theme-tint);
   color: var(--pixel-ink);
 }
 
@@ -193,13 +198,13 @@ body :is(h1, h2, h3, .brand, button, .button, [role="button"], .header nav a, .f
   font-display: swap;
 }
 
-body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .session #start, .session #pause, .session #timer) {
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, .session #start, .session #pause, .session #timer) {
   font-family: "Mulmaru", "Doit Jua", "Malgun Gothic", sans-serif;
   font-weight: 400;
   font-synthesis: none;
 }
 
-body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .session #start, .session #pause) {
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, .session #start, .session #pause) {
   font-size: 12px;
   line-height: 1.5;
 }

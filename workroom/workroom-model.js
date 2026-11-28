@@ -29,7 +29,7 @@ export function readableInk(hex) {
   const levels = hex.slice(1).match(/../g).map(s => parseInt(s,16)/255)
     .map(s => s <= 0.04045 ? s/12.92 : ((s+0.055)/1.055)**2.4);
   const light = levels[0]*.2126+levels[1]*.7152+levels[2]*.0722;
-  return light > .179 ? "#1d151c" : "#ffffff";
+  return light > .179 ? "#000000" : "#ffffff";
 }
 export const kstDate = now => new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
 export const formatKst = value => new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(value));

@@ -1,4 +1,4 @@
-import { parseYouTube,sanitizeTheme,defaultTheme,readableInk,fallback,demoBrief,nextEvent,roleReply,interpret,formatKst,kstDate,statuses,previewDemo } from "./workroom-model.js";
+import { parseYouTube,sanitizeTheme,defaultTheme,readableInk,fallback,demoBrief,nextEvent,roleReply,interpret,formatKst,kstDate,statuses,previewDemo } from "./workroom-model.js?v=20261128-mini-home";
 const get=id=>document.getElementById(id);
 const one=selector=>document.querySelector(selector);
 const storageKey = "doitcodex-workroom-theme-v1";
@@ -18,6 +18,7 @@ const room=get("miniroom");
 function applyTheme(){
   const root=document.documentElement.style;
   root.setProperty("--accent",theme.accent);
+  one('meta[name="theme-color"]').content=theme.accent;
   root.setProperty("--accent-fg",readableInk(theme.accent));
   root.setProperty("--outfit",theme.outfit);
   room.style.setProperty("--photo-position",theme.position+"%");
