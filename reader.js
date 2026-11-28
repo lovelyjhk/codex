@@ -63,6 +63,7 @@
     get("challenge-title").textContent = current.title;
     get("challenge-title").tabIndex = -1;
     get("prompt").textContent = current.prompt;
+    get("answer-request").textContent = "doitcodex 답안 점검 스킬로 " + current.id + " 실습의 내 답안을 봐 줘. 확인된 기준과 보완할 한 가지를 알려 줘. 내 답안은 [여기에 붙여 넣기].";
     get("hint-text").textContent = current.hint;
     get("hint-text").hidden = true;
     hint.textContent = "첫 힌트 보기";
@@ -109,6 +110,15 @@
       selection.removeAllRanges();
       selection.addRange(range);
       status("프롬프트를 선택했습니다. Ctrl+C 또는 Command+C로 복사하세요.");
+    }
+  });
+
+  get("copy-answer").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(get("answer-request").textContent);
+      status("점검 요청문을 복사했습니다. 코덱스 대화에서 내 답안을 붙여 넣으세요.");
+    } catch {
+      status("아래 요청문을 선택해 직접 복사해 주세요.");
     }
   });
 
