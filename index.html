@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Do it! 코덱스 독자 실습, 하루 한 문제, 내 MCP 만들기">
+<title>doitcodex | Do it! 코덱스 독자 실습</title>
+<link rel="stylesheet" href="./reader.css">
+<script src="./reader.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="header wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">D</span><span>doitcodex</span></a>
+  <nav aria-label="독자 메뉴"><a href="#daily">챌린지</a><a href="./tutorial/mcp-tutorial.html">MCP 만들기</a><a href="./connect/">VS Code 연결</a></nav>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">하루 한 실습,<br>코덱스로 내 일 바꾸기</h1>
+      <p>책 속 예제에서 출발해 업무에 다시 쓸 도구를 만들어 보세요. 어떤 파일을 열지 막히면 doitcodex에 물어보세요.</p>
+      <div class="actions"><a class="button primary" href="#daily">오늘의 챌린지</a><a class="button border" href="https://doit-codex-reader-mcp.deareft14.chatgpt.site/activate">구매자 MCP 연결</a></div>
+    </div>
+    <aside class="coach">
+      <p>안녕하세요, 독자님. 환영합니다!</p>
+      <p>책을 더 쉽고 편하게 공부할 수 있도록 돕는 MCP입니다. 막힐 때는 첫 힌트부터 같이 살펴봐요.</p>
+      <p class="signature">코딩박사 잇잇쌤</p>
+      <button class="text-button" type="button" id="open-welcome">환영 안내 보기</button>
+    </aside>
+  </section>
+  <section id="daily" class="challenge" aria-labelledby="challenge-title">
+    <header class="section-head"><div><p id="day-label" class="tag">오늘의 챌린지</p><h2 id="challenge-title">오늘의 실습 불러오는 중</h2></div><p id="date" class="date"></p></header>
+    <p id="prompt" class="prompt"></p>
+    <div class="challenge-actions">
+      <button id="copy" type="button" class="button primary" disabled>프롬프트 복사</button>
+      <button id="hint" type="button" class="button border" aria-controls="hint-text" aria-expanded="false" disabled>첫 힌트 보기</button>
+      <button id="complete" type="button" class="button border" aria-pressed="false" disabled>완료 표시</button>
+    </div>
+    <p id="hint-text" class="hint" hidden></p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <noscript>하루 한 실습을 보려면 브라우저에서 JavaScript를 켜 주세요. 위 메뉴에서 튜토리얼은 바로 열 수 있습니다.</noscript>
+  </section>
+  <section class="week" aria-labelledby="week-title">
+    <header class="section-head"><h2 id="week-title">7개 실습 돌아보기</h2><p id="progress" aria-live="polite">0 / 7 완료</p></header>
+    <progress id="progress-bar" value="0" max="7" aria-label="실습 완료 수"></progress>
+    <ol id="challenge-list"></ol>
+    <p class="muted">챌린지는 한국시간 자정에 바뀝니다. 완료 표시는 이 브라우저에 저장됩니다.</p>
+  </section>
+  <section class="more" aria-label="추가 실습 안내">
+    <div><h2>내 미니 MCP 만들기</h2><p>가상의 회의 자료를 읽고 근거를 알려 주는 도구를 만들어 봅니다.</p><a href="./tutorial/mcp-tutorial.html">튜토리얼 열기</a></div>
+    <div><h2>VS Code에서 실습 불러오기</h2><p>연결을 확인하고 코덱스에서 실제 실습을 찾는 화면을 살펴봅니다.</p><a href="./connect/">설치·사용 안내 열기</a></div>
+  </section>
+</main>
+<footer class="wrap footer"><span>Do it! 코덱스 독자 실습</span><span>코딩박사 잇잇쌤</span></footer>
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <form method="dialog">
+    <button class="close" value="close" aria-label="닫기">×</button>
+    <span class="mark" aria-hidden="true">D</span>
+    <h2 id="welcome-title">안녕하세요, 독자님.<br>환영합니다!</h2>
+    <p>여러분이 책을 더 쉽고 편하게 공부할 수 있도록 도와주는 doitcodex MCP입니다.</p>
+    <p>오늘 실습의 프롬프트를 코덱스에 복사해 보세요. 막히면 첫 힌트부터 함께 확인해요.</p>
+    <p class="signature">코딩박사 잇잇쌤</p>
+    <button class="button primary" value="start" autofocus>오늘 실습 둘러보기</button>
+  </form>
+</dialog>
+</body>
+</html>

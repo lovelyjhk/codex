@@ -1,0 +1,23 @@
+doitcodex MCP 연결 및 오늘의 문제
+구매자 시험 인증을 거친 로컬 테스트 서버의 실제 응답입니다.
+
+initialize  doitcodex v1.1.0
+tools/list  5개
+  list_practices
+  get_practice
+  read_practice_file
+  check_document
+  get_daily_challenge
+
+tools/call  get_daily_challenge
+안녕하세요, 코딩박사 잇잇쌤이에요. 오늘은 책 실습 하나부터 같이 해봐요.
+날짜  2026-11-28 · Asia/Seoul
+오늘의 문제  첫 프롬프트에 결과물 적기
+실습 ID  01-examples
+
+간단한 파일 작업 하나를 골라 읽을 자료, 원하는 결과물, 완료 기준을 한 문장씩 써 보세요.
+
+첫 힌트  완료 기준에는 결과 파일 이름이나 결과에서 확인할 항목을 하나 적어 보세요.
+진행도  0 / 7
+
+— 코딩박사 잇잇쌤

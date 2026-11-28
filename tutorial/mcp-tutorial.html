@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Codex에 프롬프트를 입력해 장비 대여 상태와 출처를 조회하는 읽기 전용 MCP 도구를 만들고 검증합니다.">
+  <title>Do it! 예제로 내 MCP 만들기</title>
+  <link rel="stylesheet" href="../reader.css">
+  <style>
+    .mcp-page {
+      width: min(57rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 4rem;
+      color: #172238;
+      line-height: 1.72;
+      font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .mcp-page h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.17; letter-spacing: -.04em; margin: 1rem 0 .8rem; }
+    .mcp-page h2 { margin: 0 0 .7rem; font-size: 1.45rem; line-height: 1.35; letter-spacing: -.025em; }
+    .mcp-page h3 { font-size: 1.06rem; }
+    .mcp-page p { margin: .65rem 0; }
+    .mcp-page a { color: #194d9c; text-decoration: underline; text-underline-offset: .2em; }
+    .mcp-page a:focus-visible, .mcp-page button:focus-visible { outline: 3px solid #185bcb; outline-offset: 3px; }
+    .mcp-page .mcp-lead { font-size: 1.125rem; color: #33445f; max-width: 50rem; margin: 0 0 1.1rem; }
+    .mcp-page .mcp-toc { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; border-bottom: 1px solid #d5dfe9; padding: 0 0 1rem; }
+    .mcp-page section { margin: 2.05rem 0; scroll-margin: 2rem; }
+    .mcp-page .mcp-downloads { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; padding: 0; list-style: none; }
+    .mcp-page .mcp-downloads li { background: #f0f6fe; border: 1px solid #cbdcf2; border-radius: .75rem; padding: .85rem 1rem; }
+    .mcp-page .mcp-downloads span { display: block; color: #33445f; }
+    .mcp-page code { font-family: "Cascadia Mono", Consolas, "Malgun Gothic", monospace; }
+    .mcp-page pre { border-radius: .65rem; margin: 0; background: #11213b; color: #f3f7ff; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; line-height: 1.55; }
+    .mcp-page p code { font-size: .94em; background: #edf3fc; border-radius: .25rem; padding: .13em .25em; }
+    .mcp-page .mcp-code-title { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin: 1rem 0 .4rem; }
+    .mcp-page button { min-height: 2.5rem; border: 1px solid #9ab8e2; border-radius: .5rem; padding: .25rem .7rem; color: #223f76; background: #edf4fd; cursor: pointer; font: inherit; font-weight: 700; }
+    .mcp-page .mcp-build { background: #edf5ff; border-left: .28rem solid #245ba6; padding: .7rem .95rem; margin: 1rem 0; }
+    .mcp-page .mcp-result { overflow-x: auto; }
+    .mcp-page table { width: 100%; min-width: 26rem; border-collapse: collapse; font-size: 1rem; }
+    .mcp-page th, .mcp-page td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid #d5dfe9; vertical-align: top; }
+    .mcp-page th { background: #edf4fd; }
+    .mcp-page .mcp-status:not(:empty) { min-height: 1.55rem; color: #166137; margin: .25rem 0; }
+    .mcp-page .mcp-status:empty { margin: 0; }
+    .mcp-page footer { border-top: 1px solid #d5dfe9; padding-top: 1rem; }
+    @media (max-width: 34rem) {
+      .mcp-page .mcp-downloads { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main class="mcp-page" id="content">
+  <header>
+    <a href="../">Do it! 독자 자료실</a>
+    <h1>Do it! 예제로 내 MCP 만들기</h1>
+    <p class="mcp-lead">“회의용 마이크를 지금 빌릴 수 있나요?” 코덱스에 이 질문을 던지면, 내 실습 폴더의 대여 기록과 승인 규칙을 조회해 답과 근거를 함께 돌려주는 도구를 만듭니다.</p>
+    <nav class="mcp-toc" aria-label="이 페이지의 실습 단계">
+      <a href="#prepare">자료 받기</a>
+      <a href="#build">프롬프트 입력</a>
+      <a href="#verify">결과 확인</a>
+      <a href="#connect">코덱스에 연결</a>
+    </nav>
+  </header>
+
+  <section id="prepare" aria-labelledby="prepare-title">
+    <h2>실습 폴더를 준비합니다</h2>
+    <p>MCP는 코덱스가 정해진 도구에 질문하고 결과를 받는 연결 규격입니다. 이 예제에서는 도구 하나가 장비 대여 상태를 읽어 줍니다.</p>
+    <p>빈 실습 폴더에 두 합성 자료를 내려받으세요. Node.js와 Codex CLI를 실행할 수 있는 Windows PowerShell에서 그 폴더를 열고 <code>codex</code>를 실행합니다.</p>
+    <ul class="mcp-downloads">
+      <li><a href="loans.json" download>대여 기록 받기</a><span><code>loans.json</code>, 대여 번호·장비·승인 코드</span></li>
+      <li><a href="equipment-rules.json" download>승인 규칙 받기</a><span><code>equipment-rules.json</code>, 코드별 대여 가능 여부</span></li>
+    </ul>
+  </section>
+
+  <section id="build" aria-labelledby="build-title">
+    <h2>만들 도구를 프롬프트로 설명합니다</h2>
+    <p>아래 프롬프트를 입력하세요. 코덱스가 제안한 파일과 실행 명령을 확인한 뒤 실습을 이어갑니다.</p>
+    <div class="mcp-code-title"><strong>코덱스에 입력할 프롬프트</strong><button type="button" data-copy="build-prompt" hidden>복사</button></div>
+    <pre id="build-prompt"><code>현재 폴더의 loans.json과 equipment-rules.json으로 장비 대여 상태를 조회하는 읽기 전용 MCP 실습을 만들어 줘.
+
+- Node.js ESM으로 server.mjs, check.mjs, package.json을 만들어 줘. 패키지는 @modelcontextprotocol/sdk 1.27.1과 zod 3.25.76을 사용해 줘.
+- server.mjs는 MCP SDK의 McpServer와 StdioServerTransport를 사용해 줘. 도구 이름은 get_equipment_loan이고 문자열 loan_id를 받아.
+- 두 파일은 server.mjs가 있는 폴더에서 고정 파일명으로 읽어 줘. 대여 번호를 정확히 일치시켜 검색하고, 대여 기록의 status_code를 승인 규칙에 연결해 줘.
+- 기록이 있으면 found, loan_id, equipment, status, can_loan, next_action, sources를 반환해 줘. sources에는 참조한 파일명을 넣어 줘. 기록이 없으면 found: false와 안내를 반환해 줘.
+- 결과는 MCP 도구 응답의 text 항목에도 JSON으로 넣어 줘. STDIO 통신에 쓰는 표준 출력에는 별도 로그를 남기지 말아 줘.
+- check.mjs는 실제 MCP 클라이언트로 서버에 연결해서 get_equipment_loan의 등록 여부를 확인해 줘. EQ-014는 승인 대기와 false, EQ-021은 승인 완료와 true, EQ-999는 기록 없음과 found: false가 나오는지 검증해 줘. 두 JSON 파일의 조회 전후 내용도 비교해 줘.
+- package.json의 check 명령으로 이 검사를 실행하게 해 줘. 생성물을 보여 준 다음 현재 폴더에서 npm.cmd install과 npm.cmd run check를 실행해 줘.</code></pre>
+    <p class="mcp-status" role="status"></p>
+    <p class="mcp-build">코덱스가 만드는 결과물은 <code>server.mjs</code>와 <code>check.mjs</code>, <code>package.json</code>입니다. <code>check.mjs</code>는 서버에 연결해 실제 반환값을 확인합니다.</p>
+  </section>
+
+  <section id="verify" aria-labelledby="verify-title">
+    <h2>대여 상태와 근거를 확인합니다</h2>
+    <p><code>npm.cmd run check</code>가 성공하면 세 대여 번호가 아래처럼 구분되는지 확인하세요. 조회 전후 두 JSON 파일의 내용도 대조합니다.</p>
+    <div class="mcp-result" role="region" aria-label="대여 번호별 예상 검증 결과" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">대여 번호</th><th scope="col">예상 결과</th><th scope="col">근거 파일</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EQ-014</th><td>회의용 마이크 · 승인 대기 · 대여 불가</td><td>loans.json, equipment-rules.json</td></tr>
+          <tr><th scope="row">EQ-021</th><td>발표용 리모컨 · 승인 완료 · 대여 가능</td><td>loans.json, equipment-rules.json</td></tr>
+          <tr><th scope="row">EQ-999</th><td>대여 기록 없음</td><td>loans.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>첫 번째 결과가 ‘대여 가능’으로 나오면 <code>loans.json</code>의 <code>PENDING</code> 코드와 <code>equipment-rules.json</code>의 <code>can_loan: false</code>가 연결됐는지 확인하세요.</p>
+  </section>
+
+  <section id="connect" aria-labelledby="connect-title">
+    <h2>코덱스에서 도구를 사용합니다</h2>
+    <p>검사가 끝나면 코덱스 세션을 종료한 뒤 같은 폴더의 PowerShell에서 아래 명령을 실행하세요. 절대 경로로 등록하면 다른 폴더에서 코덱스를 열어도 같은 실습 서버를 가리킵니다.</p>
+    <div class="mcp-code-title"><strong>실습용 서버 등록</strong><button type="button" data-copy="register-code" hidden>복사</button></div>
+    <pre id="register-code"><code>$serverPath = (Resolve-Path -LiteralPath '.\server.mjs').Path
+codex mcp add doit_equipment_demo -- node "$serverPath"
+codex mcp get doit_equipment_demo</code></pre>
+    <p class="mcp-status" role="status"></p>
+    <p>새 <code>codex</code> 세션에서 <code>/mcp</code>로 서버를 확인하고 아래 질문을 입력하세요.</p>
+    <div class="mcp-code-title"><strong>도구로 조회할 질문</strong><button type="button" data-copy="query-prompt" hidden>복사</button></div>
+    <pre id="query-prompt"><code>doit_equipment_demo의 get_equipment_loan 도구로 EQ-014를 조회해 줘. 장비 이름, 승인 상태, 지금 대여할 수 있는지, 참조한 파일명을 알려 줘.</code></pre>
+    <p class="mcp-status" role="status"></p>
+    <p>도구 호출 기록과 답을 함께 보세요. <code>EQ-014</code>는 ‘승인 대기’이며 두 파일이 근거에 포함됩니다. 실습을 마치면 PowerShell에서 <code>codex mcp remove doit_equipment_demo</code>를 실행해 등록을 해제할 수 있습니다.</p>
+  </section>
+  <footer>
+    <a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">코덱스 MCP 연결 안내</a> ·
+    <a href="https://modelcontextprotocol.io/docs/develop/build-server">MCP 서버 개발 문서</a>
+  </footer>
+</main>
+<script>
+  for (const button of document.querySelectorAll(".mcp-page [data-copy]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const block = document.getElementById(button.dataset.copy);
+      const feedback = block.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(block.textContent);
+        feedback.textContent = "복사했습니다.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = "텍스트를 선택했습니다. Ctrl+C 또는 복사 메뉴를 사용하세요.";
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[mcp_servers.doitcodex]
+url = "https://doit-codex-reader-mcp.deareft14.chatgpt.site/reader-mcp"
+bearer_token_env_var = "DOIT_CODEX_MCP_TOKEN"
