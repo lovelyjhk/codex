@@ -37,6 +37,7 @@
 <p>책에 동봉된 카드 또는 출판사·판매처의 구매 안내에서 고유발행키를 확인하세요. 책의 QR을 스캔하거나 <a href="https://doit-codex-reader-mcp.deareft14.chatgpt.site/activate">구매자 연결 페이지</a>를 열어 책 발간코드와 고유발행키를 입력한 뒤 <strong>구매 인증하기</strong>를 누릅니다. 고유발행키는 처음 인증할 때 한 번 사용합니다. 인증 화면에서 받은 <strong>MCP 연결 토큰</strong>은 이후에도 쓰므로 안전한 곳에 보관하세요.</p>
 <h2 id="reader-download">2. 실습자료를 내려받습니다</h2>
 <p>구매 인증이 끝나면 같은 화면에서 <strong>실습자료 내려받기</strong>를 눌러 <code>doit-codex-practice.zip</code>을 받으세요. 이미 인증한 독자는 <a href="https://doit-codex-reader-mcp.deareft14.chatgpt.site/activate#download-again">실습자료 다시 내려받기</a>에서 보관한 MCP 연결 토큰을 입력하고 버튼을 누릅니다.</p>
+<p>브라우저에 저장 위치 선택 창이 뜨면 원하는 폴더를 고르세요. 바로 다운로드되면 브라우저의 다운로드 목록에서 저장 위치를 확인할 수 있습니다.</p>
 <h2>3. 연결 토큰으로 MCP를 등록합니다</h2>
 <p>인증 화면에서 복사한 MCP 연결 토큰을 Windows 사용자 환경 변수 <code>DOIT_CODEX_MCP_TOKEN</code>에 넣고 VS Code를 다시 엽니다. VS Code에서 코덱스 확장의 설정을 열고 <code>config.toml</code>에 연결 페이지의 설정을 추가합니다. 이미 연결한 독자는 설정 블록 이름을 <code>doitcodex</code>로 바꿀 수 있습니다. 저장한 뒤 명령 팔레트에서 <strong>Developer: Reload Window</strong>를 실행하세요. 코덱스 대화에 <kbd>/mcp</kbd>를 입력해 <code>doitcodex</code>가 표시되는지 확인합니다.</p>
 <figure><img src="./vscode-config.png" width="898" height="89" alt="VS Code 편집기에서 mcp_servers.doitcodex 블록과 서버 주소, 토큰 환경 변수 이름을 확인한 화면"><figcaption>VS Code에 표시한 연결 설정 예시입니다. 토큰은 환경 변수에 넣습니다.</figcaption></figure>
@@ -67,6 +68,7 @@
 <li>장 목록에서 <kbd>1</kbd>을 입력하고 <kbd>Enter</kbd>를 누르면 1장이 열립니다. 다음 화면에서 <kbd>1</kbd>을 입력하고 <kbd>Enter</kbd>를 누르면 과제 목록이 열립니다. 스킬 목록은 이 화면에서 <kbd>2</kbd>를 입력해 엽니다.</li>
 <li>과제 목록에 나온 번호나 <kbd>01-examples</kbd> 같은 ID를 입력하고 <kbd>Enter</kbd>를 누르세요. 미리보기를 확인한 뒤 <kbd>시작</kbd>을 입력하고 <kbd>Enter</kbd>를 누르면 실습을 시작합니다.</li>
 </ol>
+<p>실습 메뉴의 <strong>실습자료 내려받기</strong>를 통해 새로 받았다면, 저장한 ZIP 파일이나 자료 폴더의 경로를 코덱스 대화에 입력하세요. 확인 안내가 나오면 <kbd>Y</kbd>를 입력하고 <kbd>Enter</kbd>를 누릅니다. Windows에서 파일 탐색기가 자료 위치를 열고 실습 메뉴가 새로 표시됩니다.</p>
 <p><kbd>오늘</kbd>은 오늘의 챌린지, <kbd>ID</kbd>는 실습 ID로 찾기, <kbd>뒤로</kbd>는 이전 메뉴, <kbd>종료</kbd>는 메뉴 닫기에 사용합니다.</p>
 <p>미리보기에서 <strong>프롬프트 예제 가져오기</strong>와 <strong>실습자료 보기</strong>를 사용할 수 있습니다. 실습을 마친 뒤에도 각각 <kbd>5</kbd>와 <kbd>6</kbd>으로 열 수 있습니다.</p>
 <p>실습을 마치면 <kbd>1</kbd> 다시 하기, <kbd>2</kbd> 따라 해 보기, <kbd>3</kbd> 결과물 확인하기, <kbd>4</kbd> 다음 예제 수행하기를 고를 수 있습니다. <kbd>4</kbd>를 입력하고 <kbd>Enter</kbd>를 누르면 다음 예제의 프롬프트가 표시됩니다. 확인한 뒤 <kbd>시작</kbd>을 입력하고 <kbd>Enter</kbd>를 누르세요.</p>
