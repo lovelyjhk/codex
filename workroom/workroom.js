@@ -200,7 +200,8 @@ get("schedule-form").addEventListener("submit",async event=>{
       result=await response.json();
       if(!response.ok) throw new Error(result.error??"현지 일정 미리보기를 읽지 못했습니다.");
     } else {
-      if(!fixture) throw new Error("예시 메모를 먼저 불러와 주세요.");
+      await initialized;
+      if(!fixture) throw new Error("예시 메모를 불러오지 못했어요. 페이지를 다시 열어 주세요.");
       result=await previewDemo(fixture,body);
     }
     if(result.status!=="ready") {
@@ -251,7 +252,7 @@ async function initialize(){
     } catch {}
   }
 }
-initialize();
+const initialized=initialize();
 
 for(const link of document.querySelectorAll(".sidebar nav a")){
   link.addEventListener("click",()=>{
@@ -284,16 +285,17 @@ get("run-mcp").addEventListener("click",async()=>{
   const button=get("run-mcp");
   button.disabled=true;
   output.textContent="응답을 확인하는 중이에요.";
-  const input=tool==="get_workroom_brief"?{date:brief?.date??kstDate(new Date())}:{title:get("event-title").value,
-    start:get("event-start").value+":00+09:00",end:get("event-end").value+":00+09:00"};
   try {
+    if(!local) await initialized;
+    const input=tool==="get_workroom_brief"?{date:brief?.date??kstDate(new Date())}:{title:get("event-title").value,
+      start:get("event-start").value+":00+09:00",end:get("event-end").value+":00+09:00"};
     let result;
     if(local){
       const response=await fetch("./workroom-api/practice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool,input})});
       result=await response.json();
       if(!response.ok) throw Error(result.error??"도구 실행을 다시 확인해 주세요.");
     } else {
-      if(!fixture) throw Error("예시 메모를 먼저 불러와 주세요.");
+      if(!fixture) throw Error("예시 메모를 불러오지 못했어요. 페이지를 다시 열어 주세요.");
       result=tool==="get_workroom_brief"?demoBrief(fixture,input.date):await previewDemo(fixture,input);
     }
     output.textContent=(local?"실제 MCP 도구 응답":"공개 페이지의 예시 응답")+"\n"+JSON.stringify(result,null,2);

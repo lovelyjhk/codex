@@ -1,0 +1,173 @@
+:root {
+  --pixel-edge: #9a4971;
+  --pixel-depth: #b87199;
+  --pixel-ink: #5b2547;
+  --pixel-face: #ffeaf3;
+  --pixel-light: #fff8ed;
+  --pixel-primary: #9d315f;
+  --pixel-primary-ink: #fffaf3;
+}
+
+body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a) {
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: linear-gradient(var(--pixel-light) 0 24%, var(--pixel-face) 24%);
+  box-shadow: 2px 2px 0 var(--pixel-depth);
+  color: var(--pixel-ink);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+body :is(.header nav a, .frame .topbar a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .28rem .52rem;
+  font-weight: 750;
+}
+
+body :is(.intro .button, .mcp-page .button, .mcp-page button, .frame .sidebar nav button) {
+  border-radius: 3px;
+  border-color: var(--pixel-edge);
+  background: linear-gradient(var(--pixel-light) 0 24%, var(--pixel-face) 24%);
+  color: var(--pixel-ink);
+  text-decoration: none;
+}
+
+body :is(.primary, .intro .primary, .frame .sidebar nav .active) {
+  border-color: var(--pixel-edge);
+  background: var(--pixel-primary);
+  color: var(--pixel-primary-ink);
+}
+
+.frame {
+  --pixel-primary: var(--accent);
+  --pixel-primary-ink: var(--accent-fg);
+}
+
+body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a):hover:not(:disabled) {
+  box-shadow: 1px 3px 0 var(--pixel-depth);
+  text-decoration: none;
+}
+
+body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a):active:not(:disabled),
+body :is(button[aria-pressed="true"], .sidebar nav .active, .lesson[aria-current="true"]) {
+  box-shadow: inset 2px 2px 0 #71355930;
+}
+
+body :is(button, .button, [role="button"], .header nav a, .frame .sidebar nav a, .frame .topbar a):focus-visible,
+body :is(input, select, textarea, summary):focus-visible {
+  outline: 3px solid #377471;
+  outline-offset: 3px;
+}
+
+body button:disabled {
+  box-shadow: none;
+}
+
+body :is(.lesson[aria-current="true"], #complete[aria-pressed="true"]) {
+  background: #f3e7fa;
+  color: var(--pixel-ink);
+}
+
+body .text-button {
+  padding: .28rem .55rem;
+}
+
+body :is(dialog .close, .frame .modal-top button) {
+  min-width: 2.1rem;
+  min-height: 2.1rem;
+  padding: 0 .42rem;
+  line-height: 1.1;
+}
+
+body :is(.frame .topbar, .frame .chips) {
+  flex-wrap: wrap;
+}
+
+body :is(.frame .sidebar nav a, .frame .sidebar nav button) {
+  margin: 0 2px 2px 0;
+}
+
+body .frame .sidebar nav :is(a, button)::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: .48em;
+  background: currentColor;
+  vertical-align: .17em;
+}
+
+body .frame .resident,
+body .frame .resident:hover:not(:disabled),
+body .frame .resident:active:not(:disabled) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+body .frame .resident .nameplate {
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: var(--pixel-light);
+  box-shadow: 2px 2px 0 var(--pixel-depth);
+  color: var(--pixel-ink);
+}
+
+body .frame .resident:hover .nameplate,
+body .frame .resident:focus-visible .nameplate {
+  background: var(--pixel-face);
+}
+
+body :is(.frame #decorate > summary, .recipe > summary) {
+  padding: .42rem .6rem;
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: var(--pixel-face);
+  color: var(--pixel-ink);
+}
+
+body .frame :is(input:not([type="range"]), select) {
+  max-width: 100%;
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+}
+
+body .frame :is(input[type="range"], input[type="color"]) {
+  accent-color: var(--pixel-primary);
+}
+
+body .frame input[type="file"]::file-selector-button {
+  padding: .26rem .45rem;
+  margin-right: .55rem;
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  background: var(--pixel-face);
+  color: var(--pixel-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+body .frame #mcp-dialog {
+  border: 2px solid var(--pixel-edge);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--pixel-depth);
+}
+
+@media (max-width: 680px) {
+  body .header nav,
+  body .frame .topbar {
+    gap: .45rem;
+  }
+
+  body :is(.header nav a, .frame .sidebar nav a, .frame .sidebar nav button, .frame .chips button, .frame .modal-top button) {
+    min-height: 40px;
+  }
+
+  body .frame .sidebar nav a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
