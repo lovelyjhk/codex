@@ -184,3 +184,31 @@ body :is(h1, h2, h3, .brand, button, .button, [role="button"], .header nav a, .f
   font-family: "Doit Jua", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
   font-weight: 400;
 }
+
+@font-face {
+  font-family: "Mulmaru";
+  src: url("./mulmaru.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .session #start, .session #pause, .session #timer) {
+  font-family: "Mulmaru", "Doit Jua", "Malgun Gothic", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .session #start, .session #pause) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body .frame .room .greeting {
+  overflow-wrap: anywhere;
+}
+
+body .frame .session #timer {
+  font-size: 24px;
+  line-height: 1.2;
+}
