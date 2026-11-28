@@ -249,6 +249,83 @@ dialog .close{position:absolute;right:14px;top:1px;border:0;background:transpare
 }
 
 
+.home-first-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1rem, 3vw, 1.85rem);
+  align-items: center;
+  scroll-margin-top: 1rem;
+}
+
+.home-first-practice h2 { font-size: clamp(1.3rem, 3.5vw, 1.9rem); }
+
+.first-practice-steps {
+  display: grid;
+  gap: .35rem;
+  margin: .7rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.first-practice-steps li::marker { color: var(--accent); font-weight: 800; }
+.first-practice-steps kbd {
+  padding: .08em .3em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface-tint);
+}
+.home-first-practice .prompt { margin-top: .65rem; padding: .6rem .7rem; }
+
+.first-practice-help { margin-top: .75rem; }
+
+.first-practice-terminal {
+  min-width: 0;
+  background: #39283d;
+  color: #fff5fb;
+}
+
+.first-practice-terminal figcaption {
+  padding: .55rem .8rem;
+  border-bottom: 1px solid #8a5876;
+  background: #50334d;
+  color: #ffe4f0;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.first-practice-transcript { padding: .75rem .8rem .85rem; }
+.first-practice-transcript dl { display: grid; gap: .4rem; margin: 0; font-size: .88rem; }
+.first-practice-transcript dt { color: #ffbfd9; font-weight: 750; }
+.first-practice-transcript dd { margin: 0; overflow-wrap: anywhere; }
+.first-practice-commands > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+}
+
+.first-practice-commands code { font-size: .92rem; }
+.first-practice-status {
+  margin: .65rem 0 0;
+  padding: .48rem .6rem;
+  background: #2c2031;
+  border: 1px solid #8a5876;
+  border-radius: 4px;
+  color: #f6e2f1;
+  font-size: .83rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.first-practice-response { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid #8a5876; }
+.first-practice-response h3 { margin-bottom: .3rem; font-size: .95rem; }
+.first-practice-result > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem; }
+
+@media (max-width: 680px) {
+  .home-first-practice { grid-template-columns: 1fr; }
+  .home-first-practice .first-practice-help a { min-height: 44px; }
+}
+
 /* Shared reading, searching and setup surfaces on the reader site. */
 body .chapter-tabs,
 body .mcp-page .mcp-toc {
