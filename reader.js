@@ -3,7 +3,6 @@
   const KST = 9 * 3_600_000;
   const START = Date.UTC(2026, 10, 28) / DAY;
   const COMPLETE_KEY = "doitcodex-completed-v1";
-  const WELCOME_KEY = "doitcodex-welcome-v1";
   const get = (id) => document.getElementById(id);
   const welcome = get("welcome");
   const copy = get("copy");
@@ -87,10 +86,8 @@
   }
   get("open-welcome").addEventListener("click", showWelcome);
   welcome.addEventListener("close", () => {
-    write(WELCOME_KEY, "seen");
     if (welcome.returnValue === "start") get("daily").scrollIntoView({block:"start"});
   });
-  if (!read(WELCOME_KEY)) showWelcome();
 
   hint.addEventListener("click", () => {
     const panel = get("hint-text");
