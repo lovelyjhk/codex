@@ -198,13 +198,13 @@ body :is(h1, h2, h3, .brand, button, .button, [role="button"], .header nav a, .f
   font-display: swap;
 }
 
-body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, .session #start, .session #pause, .session #timer) {
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, label[for="mcp-tool"], #mcp-tool, .session #start, .session #pause, .session #timer) {
   font-family: "Mulmaru", "Doit Jua", "Malgun Gothic", sans-serif;
   font-weight: 400;
   font-synthesis: none;
 }
 
-body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, .session #start, .session #pause) {
+body .frame :is(.profile small, .sidebar nav a, .sidebar nav button, .room .room-title .eyebrow, .room .resident .nameplate, .room .greeting, .panel-title span, .modal-top .eyebrow, label[for="mcp-tool"], #mcp-tool, .session #start, .session #pause) {
   font-size: 12px;
   line-height: 1.5;
 }
