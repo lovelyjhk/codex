@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 작업실 · doitcodex</title><link rel="stylesheet" href="./workroom.css"><script type="module" src="./workroom.js"></script></head>
+<body>
+<main class="frame">
+  <header class="topbar"><a href="https://lovelyjhk.github.io/codex/practice/#chapter16">doitcodex</a><a href="./">나의 작업실</a><a href="https://lovelyjhk.github.io/codex/workroom/workroom-starter.zip" id="download-program">GUI·CLI 실습 ZIP</a><time id="today"></time></header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="profile"><span class="avatar-mark" aria-hidden="true">★</span><div><small>나의 미니홈피</small><h1>나의 작업실</h1><p id="profile-status">출근 준비 중</p></div></div>
+      <nav aria-label="작업실 메뉴"><a class="active" href="#miniroom">미니룸</a><a href="#brief">오늘의 브리핑</a><a href="#schedule">시간 예약</a><a href="#decorate">꾸미기</a><a href="#work-skill">내 작업 스킬</a><button type="button" id="open-mcp">실습 MCP</button></nav>
+      <div class="side-card"><h2>오늘 먼저 할 일</h2><p id="priority">미결 업무를 불러오는 중</p><p id="next-event" class="quiet"></p><a href="#brief">전체 브리핑 보기</a></div>
+      <div class="side-card slang"><h2>한 장 신조어</h2><p id="word"><strong>오운완</strong> · 오늘 운동 완료</p><p id="word-example" class="quiet">“퇴근하고 오운완!”</p><button type="button" class="small" id="next-word">다른 카드</button></div>
+    </aside>
+    <div class="content">
+      <section class="room" id="miniroom" aria-labelledby="room-title">
+        <div class="room-title"><p class="eyebrow" id="theme-badge">DECEMBER MINI ROOM</p><h2 id="room-title">오늘도, 같이<br>작업해요.</h2><p>음악을 켜고, 할 일을 하나씩 시작해요.</p></div>
+        <div class="room-people" aria-label="작업실 아바타">
+          <button type="button" class="resident" data-role="tasks" aria-label="내 아바타에게 오늘 업무 묻기"><span class="person me"><i class="hair"></i><i class="face"></i><i class="jacket"></i><i class="laptop"></i></span><span class="nameplate">나</span></button>
+          <button type="button" class="resident" data-role="calendar" aria-label="가상 동료에게 일정 묻기"><span class="person coworker"><i class="hair"></i><i class="face"></i><i class="jacket"></i><i class="laptop"></i></span><span class="nameplate">일정 친구</span></button>
+          <button type="button" class="resident pet-resident" data-role="pet" aria-label="픽셀 토끼와 대화하기"><span class="pet" aria-hidden="true"><i></i><i></i><b></b></span><span class="nameplate">모찌</span></button>
+        </div>
+        <div class="greeting" id="greeting">오늘 뭐부터 할까? 궁금한 일을 물어봐요.</div>
+      </section>
+      <div class="session">
+        <div><small>집중 시간</small><strong id="timer">25:00</strong></div>
+        <button type="button" id="start" class="primary">작업 시작</button><button type="button" id="pause" hidden>잠깐 쉬기</button>
+        <span id="work-status" role="status">노래와 타이머를 함께 시작합니다.</span>
+      </div>
+      <div id="player" class="player" hidden></div>
+      <section class="panel chat" aria-labelledby="chat-title">
+        <div class="panel-title"><h2 id="chat-title">비서봇에게 묻기</h2><span id="source-mark">예시 브리핑</span></div>
+        <form id="chat-form" class="inline"><label class="sr-only" for="question">작업실에 물어볼 내용</label><input id="question" maxlength="120" placeholder="예: 지금 해야 할 일정은?" required><button type="submit">묻기</button></form>
+        <div class="chips"><button type="button" data-ask="tasks">오늘 뭐부터 해?</button><button type="button" data-ask="calendar">다음 일정은?</button><button type="button" data-ask="messages">메시지 있어?</button></div>
+        <p class="bubble" id="answer" aria-live="polite">안녕하세요. 일정, 확인할 메시지, 미결 업무 중 무엇을 볼까요?</p>
+      </section>
+      <section class="panel" id="brief" aria-labelledby="brief-title">
+        <div class="panel-title"><h2 id="brief-title">오늘의 브리핑</h2><button type="button" id="read-brief" class="small">브리핑 읽기</button></div>
+        <div class="boards">
+          <article><h3>오늘 일정</h3><ul id="calendar-list"></ul></article>
+          <article><h3>메일 확인</h3><ul id="mail-list"></ul><a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail</a> · <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener noreferrer">Outlook</a></article>
+          <article><h3>메신저 확인</h3><ul id="messenger-list"></ul><a href="https://teams.microsoft.com/v2/" target="_blank" rel="noopener noreferrer">Teams</a> · <a href="https://slack.com/signin" target="_blank" rel="noopener noreferrer">Slack</a></article>
+          <article><h3>미결 업무</h3><ul id="task-list"></ul></article>
+        </div>
+        <p class="quiet">연결한 계정의 메일과 대화는 각 공식 앱에서 확인합니다. 내 PC의 작업실을 실행하면 로컬 브리핑 메모를 읽습니다.</p>
+      </section>
+      <section class="panel" id="music" aria-labelledby="music-title">
+        <div class="panel-title"><h2 id="music-title">내 YouTube 배너</h2><span id="track-label">추천 BGM</span></div>
+        <div class="music-banner"><img id="track-image" width="120" height="68" alt=""><div><strong id="track-name">Chillhop Radio</strong><a id="youtube-link" href="https://www.youtube.com/watch?v=5yx6BWlEVcY" target="_blank" rel="noopener noreferrer">YouTube에서 열기</a></div><button id="play" type="button">재생</button></div>
+        <form id="music-form" class="inline"><label class="sr-only" for="video-url">YouTube URL</label><input id="video-url" type="url" inputmode="url" maxlength="500" placeholder="YouTube 영상 URL 붙여넣기" required><button type="submit">배너로 지정</button></form><p id="music-status" class="quiet" role="status">작업 시작 후 재생이 멈춰 있으면 플레이어의 재생 버튼을 눌러 주세요.</p>
+      </section>
+      <section class="panel" id="schedule" aria-labelledby="schedule-title">
+        <div class="panel-title"><h2 id="schedule-title">집중 시간 예약</h2><span>한국시간</span></div>
+        <form id="schedule-form" class="schedule-fields"><label>제목 <input id="event-title" maxlength="70" value="집중 작업" required></label><label>시작 <input id="event-start" type="datetime-local" required></label><label>종료 <input id="event-end" type="datetime-local" required></label><button type="submit">일정 미리보기</button></form>
+        <p id="schedule-status" role="status"></p><button type="button" id="save-event" hidden>일정 파일 받기 (.ics)</button>
+      </section>
+      <section class="panel" id="work-skill">
+        <div class="panel-title"><h2>내 작업 스킬 만들기</h2><button type="button" id="copy-skill" class="small">프롬프트 복사</button></div>
+        <p id="skill-prompt">내 출근 루틴을 itt-my-workroom 스킬로 만들어 줘. 내 PC에 저장한 업무 메모에서 일정, 메일·메신저 메모, 미결 업무를 찾아 오늘 먼저 할 일 한 가지를 알려 줘. 결과 형식과 입력 자료를 지키고, 예약·발송·업로드는 시작하지 마.</p>
+        <p id="skill-status" class="quiet" role="status"></p>
+      </section>
+      <details class="panel" id="decorate">
+        <summary>미니룸 꾸미기</summary>
+        <div class="settings"><label>테마 색 <input type="color" id="theme-color" value="#a9223c"></label><label>내 옷 색 <input type="color" id="outfit-color" value="#db4861"></label><label>배경 사진 <input type="file" id="background-file" accept="image/png,image/jpeg,image/webp"></label><label>사진 위치 <input type="range" id="image-position" min="0" max="100" value="55"></label><label>사진 확대 <input type="range" id="image-zoom" min="100" max="180" value="100"></label></div>
+        <div class="chips" aria-label="빠른 옷 설정"><button type="button" data-outfit="#db4861">산타 재킷</button><button type="button" data-outfit="#64b7a4">민트 니트</button><button type="button" data-outfit="#a780ce">보라 후디</button></div>
+        <div class="inline"><button id="save-theme" type="button" class="primary">테마 저장</button><button id="reset-theme" type="button">크리스마스 테마로</button></div>
+        <p class="quiet" id="theme-status" role="status">사진과 테마는 이 브라우저에 저장됩니다.</p>
+      </details>
+      <footer><a href="https://lovelyjhk.github.io/codex/practice/#chapter16">16장 따라 하기</a><span>코딩박사 잇잇쌤</span></footer>
+    </div>
+  </div>
+  <dialog id="mcp-dialog" aria-labelledby="mcp-heading">
+    <form method="dialog" class="modal-top"><div><p class="eyebrow">DO IT! CODEX · 16장</p><h2 id="mcp-heading">작업실 MCP 실습</h2></div><button value="close" aria-label="팝업 닫기">×</button></form>
+    <p>도구를 고르고 결과를 확인하세요. 막히면 첫 힌트부터 열어 봐요.</p>
+    <div class="inline"><label for="mcp-tool">실행 도구</label><select id="mcp-tool"><option value="get_workroom_brief">오늘 브리핑</option><option value="preview_focus_schedule">집중 시간 미리보기</option></select></div>
+    <div class="inline"><button type="button" id="show-mcp-hint">첫 힌트</button><button type="button" id="run-mcp" class="primary">도구 실행</button></div>
+    <p id="mcp-hint" class="bubble" hidden></p>
+    <pre id="mcp-result" aria-live="polite" tabindex="0">도구를 실행하면 응답이 표시됩니다.</pre>
+  </dialog>
+</main>
+</body></html>
