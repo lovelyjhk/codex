@@ -1,0 +1,704 @@
+{
+  "skills": [
+    {
+      "id": "itt-doc-weekly-work-report",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "업무 메모를 주간보고로",
+      "description": "업무 메모나 작업 기록으로 공유용 주간보고를 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-meeting-action-minutes",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "회의록과 실행 목록",
+      "description": "회의 메모나 녹취 정리본에서 결정사항과 후속조치를 회의록으로 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-decision-one-pager",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "한 장짜리 의사결정 자료",
+      "description": "제공된 여러 업무 대안의 비교 근거와 결재 요청을 한 페이지에 담을 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-procedure-from-notes",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "업무 절차서 초안",
+      "description": "작업 메모나 실제 수행 기록을 후임자가 따라 할 수 있는 절차서로 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-comment-resolution",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "검토 의견 반영표",
+      "description": "여러 사람이 남긴 문서 코멘트를 반영 상태와 근거 중심으로 추적할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-faq-from-handbook",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "매뉴얼을 이용자 FAQ로",
+      "description": "정책·매뉴얼에서 반복 문의에 답할 FAQ를 작성할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-reference-template-fit",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "기존 양식에 내용 맞추기",
+      "description": "원본 양식의 섹션과 배치를 지키면서 새 내용을 옮겨야 할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-source-fact-check",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "보고서 주장과 근거 대조",
+      "description": "이미 작성된 보고서의 수치와 핵심 주장을 제공된 자료로 검수할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-customer-change-notice",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "고객용 변경 안내문",
+      "description": "서비스 시간이나 신청 방식 등 확정된 변경을 고객에게 알리는 문서 초안을 작성할 때 사용합니다."
+    },
+    {
+      "id": "itt-doc-training-quick-guide",
+      "group": "document",
+      "group_name": "문서·보고",
+      "title": "신규 사용자 빠른 시작 가이드",
+      "description": "사내 도구의 첫 사용 절차를 짧은 가이드로 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-data-key-duplicate-audit",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "엑셀 중복 후보 찾기",
+      "description": "명단이나 거래표에서 동일 인물·거래로 보이는 행을 확인할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-key-table-join",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "두 표를 키로 연결",
+      "description": "부서 코드나 제품 코드로 두 개 이상의 표를 합칠 때 사용합니다."
+    },
+    {
+      "id": "itt-data-payment-reconciliation",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "입금 내역과 청구서 대조",
+      "description": "청구 자료와 실제 입금 자료를 맞춰 부분입금이나 미수 후보를 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-data-formula-trace",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "엑셀 수식 오류 추적",
+      "description": "특정 셀의 계산 결과가 예상과 다르거나 수식 오류가 날 때 사용합니다."
+    },
+    {
+      "id": "itt-data-mixed-field-normalizer",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "날짜·수량·금액 표기 정리",
+      "description": "CSV나 엑셀에서 섞여 있는 날짜, 수량, 금액 표기를 통일할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-monthly-pivot-brief",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "월별 지표 피벗 만들기",
+      "description": "날짜와 분류가 있는 거래 데이터를 월·분류별 요약표로 집계할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-open-response-coding",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "주관식 설문 응답 분류",
+      "description": "자유 응답에서 반복 주제와 소수 의견을 함께 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-inventory-count-reconcile",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "재고 실사와 장부 차이 확인",
+      "description": "창고 실사표와 장부 수량의 차이를 검토할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-summary-chart-review",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "비교 차트 작성과 수치 검수",
+      "description": "보고서용 집계 자료를 차트로 만들고 축과 강조 문구를 검증할 때 사용합니다."
+    },
+    {
+      "id": "itt-data-reproducible-row-sample",
+      "group": "data",
+      "group_name": "엑셀·데이터",
+      "title": "검토할 표본 행 뽑기",
+      "description": "대량 파일에서 지급·검수·문의 내역 등 검토용 표본을 다시 재현할 수 있게 뽑을 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-project-charter",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "프로젝트 착수 범위 합의안",
+      "description": "초기 사업 요청과 관계자 의견을 착수용 범위 합의안으로 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-milestone-dependency-plan",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "선후 관계가 보이는 일정표",
+      "description": "업무 목록을 납기와 선행 작업이 드러나는 일정표로 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-risk-register",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "프로젝트 위험·이슈 대장",
+      "description": "프로젝트 메모에서 이미 발생한 문제와 예상 위험을 대장으로 관리할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-requirement-traceability",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "요구사항과 구현 증거 연결",
+      "description": "레거시 개선이나 신규 도구 구축에서 요구사항 누락을 점검할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-change-impact-assessment",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "변경 요청 영향 분석",
+      "description": "착수 이후에 추가된 요구가 일정·인력·연계에 주는 영향을 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-acceptance-test-draft",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "사용자 인수 테스트 설계",
+      "description": "업무 사용자가 새 기능의 인수 조건을 검토할 테스트를 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-cutover-rehearsal-plan",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "전환 리허설과 복구 판단표",
+      "description": "기존 시스템을 새 시스템으로 바꾸는 전환 작업의 리허설 계획을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-backlog-priority-workshop",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "개선 요청 우선순위 표",
+      "description": "여러 팀의 개선 요청을 한정된 개발 시간 안에서 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-vendor-quote-scope-check",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "외주 견적 범위와 검수 대조",
+      "description": "복수 외주 견적을 요구 범위와 검수 조건 기준으로 검토할 때 사용합니다."
+    },
+    {
+      "id": "itt-pmo-retrospective-actions",
+      "group": "project",
+      "group_name": "기획·프로젝트",
+      "title": "회고에서 다음 실행 계획 만들기",
+      "description": "프로젝트 회고 메모를 다음 반복의 개선 작업으로 전환할 때 사용합니다."
+    },
+    {
+      "id": "itt-life-recurring-bill-audit",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "월 구독과 자동결제 정리",
+      "description": "개인 결제 목록에서 갱신 날짜와 반복 결제 금액을 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-life-purchase-total-cost",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "구매 후보의 실제 비용 비교",
+      "description": "제공된 상품 후보와 견적을 설치비·배송비·소모품까지 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-life-pantry-meal-planner",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "재료 소진 중심 식단표",
+      "description": "냉장고·식료품 목록과 조리 가능 시간을 기준으로 식단과 구매 목록을 짤 때 사용합니다."
+    },
+    {
+      "id": "itt-life-household-chore-plan",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "가사 분담표 구성",
+      "description": "가족이나 동거인의 가능 시간과 가사 반복 주기를 일정표로 짤 때 사용합니다."
+    },
+    {
+      "id": "itt-life-repair-quote-intake",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "수리 문의와 견적 비교 준비",
+      "description": "가전이나 생활 설비 문제의 증상을 기록하고 기술자 견적을 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-life-home-record-index",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "가정 문서 보관 목록",
+      "description": "영수증, 설명서, 보증서, 각종 가정 문서의 위치를 찾아볼 목록으로 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-life-used-item-listing",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "중고 판매 글 초안",
+      "description": "직접 확인한 물품 상태와 사진으로 중고 판매 글을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-life-return-evidence-packet",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "반품·교환 요청 자료 정리",
+      "description": "구매한 상품 문제나 배송 오류에 대한 반품·교환 문의 초안을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-life-moving-box-inventory",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "이삿짐 상자 목록과 우선 개봉 순서",
+      "description": "이삿짐을 방과 물품 분류별로 관리하고 빠르게 필요한 상자를 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-life-reading-notes-index",
+      "group": "life",
+      "group_name": "생활·소비",
+      "title": "독서 메모를 주제 색인으로",
+      "description": "여러 책의 독서 메모나 발췌에서 다시 찾을 주제별 기록을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-time-window-itinerary",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "시간 제약을 반영한 여행 일정 짜기",
+      "description": "고정 예약과 방문 후보를 실제 이동 시간 안에서 날짜별로 배치할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-transport-fare-comparison",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "공항·숙소 교통편 비교",
+      "description": "도착 시각과 짐 조건에 맞추어 공항에서 숙소까지 교통편을 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-booking-ledger",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "예약 확인서 일정 대조",
+      "description": "숙소·항공·입장권의 예약 내용을 모아 날짜나 인원 충돌을 확인할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-packing-by-activity",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "활동별 여행 짐 목록",
+      "description": "여행 일정, 수하물 범위, 세탁 계획에 맞춘 짐 목록을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-group-expense-split",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "여행 경비 분담표",
+      "description": "공동 경비를 참여자와 통화별로 정산할 표를 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-weather-backup-options",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "날씨에 따른 일정 대안 마련",
+      "description": "실외 일정에 대응해 비나 폭염 때 바꿀 수 있는 여행 동선을 짤 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-accessible-route-review",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "낮은 이동 부담의 여행 동선",
+      "description": "계단이나 장거리 도보를 줄여야 하는 여행지 이동 경로를 검토할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-stay-neighborhood-fit",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "숙소 후보의 위치 적합성 비교",
+      "description": "예약 전 제공된 숙소 후보를 주요 방문지·야간 복귀·가족 조건 관점에서 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-local-phrase-cards",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "여행 상황별 현지 표현 카드",
+      "description": "교통·숙소·식당에서 보여 주거나 읽을 짧은 현지어 표현을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-trip-trip-share-brief",
+      "group": "travel",
+      "group_name": "여행·일정",
+      "title": "일행 공유용 여행 브리핑",
+      "description": "각자 보는 예약 자료와 일정 메모를 당일 공유할 한 장의 여행 안내로 모을 때 사용합니다."
+    },
+    {
+      "id": "itt-mail-intent-triage",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "받은 메일에서 할 일 고르기",
+      "description": "메일 목록을 검토해 행동이 필요한 건을 추릴 때 사용합니다."
+    },
+    {
+      "id": "itt-polite-decline",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "정중한 거절 답장 만들기",
+      "description": "제안이나 요청을 거절하거나 조정하는 답장 초안이 필요할 때 사용합니다."
+    },
+    {
+      "id": "itt-reply-commitments",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "답장 속 약속 점검",
+      "description": "보낼 메일이 범위, 비용 또는 기한을 새로 약속하는지 검토할 때 사용합니다."
+    },
+    {
+      "id": "itt-complaint-response",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "고객 문의 첫 회신",
+      "description": "불만이나 장애 문의에 접수를 알리는 회신 초안을 작성할 때 사용합니다."
+    },
+    {
+      "id": "itt-status-brief",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "메신저 현황 세 줄 요약",
+      "description": "긴 업무 대화를 다음 담당자에게 공유할 때 사용합니다."
+    },
+    {
+      "id": "itt-faq-maturity",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "지원 FAQ 검토",
+      "description": "지원 문서의 답변이 게시 가능한 수준인지 확인할 때 사용합니다."
+    },
+    {
+      "id": "itt-announcement-draft",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "변경 공지 작성",
+      "description": "업무 절차나 일정이 바뀌어 공지 초안이 필요할 때 사용합니다."
+    },
+    {
+      "id": "itt-question-gaps",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "모호한 문의의 추가 질문",
+      "description": "들어온 요청이 모호해 필요한 정보부터 확인하려 할 때 사용합니다."
+    },
+    {
+      "id": "itt-meeting-invite",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "목적이 보이는 회의 초대 초안",
+      "description": "참석자가 준비할 내용까지 담은 회의 초대를 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-voice-consistency",
+      "group": "communication",
+      "group_name": "메일·고객 소통",
+      "title": "고객 답변 말투 일치 검토",
+      "description": "여러 사람이 쓴 고객 응대 초안에서 말투와 표기를 맞출 때 사용합니다."
+    },
+    {
+      "id": "itt-lead-next-step",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "영업 미팅 후 다음 접점 정리",
+      "description": "영업 회의록에서 고객이 합의한 다음 행동을 찾아 CRM 입력 초안을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-quote-assumptions",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "견적 조건 대조표 만들기",
+      "description": "상품 견적서 여러 개의 세금, 단위, 기간, 포함 항목을 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-campaign-brief",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "캠페인 소재 요약서",
+      "description": "홍보 캠페인의 목표와 노출 메시지를 팀에 전달할 때 사용합니다."
+    },
+    {
+      "id": "itt-campaign-readout",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "캠페인 결과 집계 비교",
+      "description": "매체별 성과를 같은 집계 범위로 비교할 때 사용합니다."
+    },
+    {
+      "id": "itt-product-copy-audit",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "상품 설명 근거 점검",
+      "description": "상품 정보에서 기능, 가격, 조건이 과장되거나 혼동된 부분을 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-interview-themes",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "고객 인터뷰 공통 주제 찾기",
+      "description": "고객 인터뷰 기록의 반복 의견을 근거와 함께 묶을 때 사용합니다."
+    },
+    {
+      "id": "itt-proposal-gap",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "제안서와 요구사항 대조",
+      "description": "고객 요구와 제안 내용의 누락과 범위 오해를 점검할 때 사용합니다."
+    },
+    {
+      "id": "itt-feedback-backlog",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "고객 피드백을 개선 후보로",
+      "description": "고객 의견에서 제품 개선 대상을 추출하고 중복을 묶을 때 사용합니다."
+    },
+    {
+      "id": "itt-renewal-checklist",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "계약 갱신 일정과 근거 정리",
+      "description": "갱신 여부를 검토하는 내부 일정을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-pricing-page-review",
+      "group": "sales",
+      "group_name": "영업·마케팅",
+      "title": "가격 안내표 일치 확인",
+      "description": "가격 페이지, 주문 안내, 상품 문서를 동시에 고칠 때 가격·단위 차이를 찾는 데 사용합니다."
+    },
+    {
+      "id": "itt-onboarding-first-week",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "신입 첫 주 계획 짜기",
+      "description": "신입에게 첫 주에 할 일과 확인할 사람을 안내할 때 사용합니다."
+    },
+    {
+      "id": "itt-learning-notes",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "교육 메모를 복습 질문으로",
+      "description": "교육 자료와 자신의 필기에서 실습형 복습 문제를 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-training-attendance",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "교육 출결 자료 검산",
+      "description": "교육 운영용 출석 자료를 일정과 맞춰 요약할 때 사용합니다."
+    },
+    {
+      "id": "itt-transfer-questions",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "업무 인수인계 면담 질문",
+      "description": "새 담당자에게 실무 지식을 수집하는 면담을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-policy-change-check",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "사내 안내 개정 비교",
+      "description": "조직 내 가이드의 변경점을 찾아 사용자용 안내에 반영할 때 사용합니다."
+    },
+    {
+      "id": "itt-presentation-rehearsal",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "발표 리허설 질문 만들기",
+      "description": "발표 자료를 바탕으로 청중 질문에 대비할 때 사용합니다."
+    },
+    {
+      "id": "itt-team-retro",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "회고에서 개선 항목 고르기",
+      "description": "팀 회고 메모를 다음 주의 개선 실험으로 바꿀 때 사용합니다."
+    },
+    {
+      "id": "itt-checkin-agenda",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "정기 면담 안건 준비",
+      "description": "팀원과 정기 면담에서 논의할 업무 질문을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-schedule-balancing",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "팀 일정 충돌 조정",
+      "description": "동시에 필요한 인력과 회의의 시간 충돌을 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-learning-plan",
+      "group": "people",
+      "group_name": "협업·교육",
+      "title": "현업 학습 4주 계획",
+      "description": "새 업무나 도구 학습을 실제 과제와 연결할 때 사용합니다."
+    },
+    {
+      "id": "itt-goods-receipt-match",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "발주와 입고 수량 대조",
+      "description": "발주서와 입고 기록의 부분 입고 및 초과 입고를 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-inventory-exceptions",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "재고 차이 조사 대상 분류",
+      "description": "실사와 시스템 기록의 차이를 먼저 볼 순서로 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-sourcing-comparison",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "공급업체 조건 비교",
+      "description": "후보 공급업체의 리드타임, 조건, 주요 비용을 검토할 때 사용합니다."
+    },
+    {
+      "id": "itt-shipment-exception",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "배송 지연 확인표",
+      "description": "운송 현황에서 기한을 넘겼거나 갱신이 없는 주문을 추릴 때 사용합니다."
+    },
+    {
+      "id": "itt-production-plan-check",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "생산 일정 가능 여부 점검",
+      "description": "생산 계획과 설비·인력 가동 가능 시간을 대조할 때 사용합니다."
+    },
+    {
+      "id": "itt-returns-intake",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "반품 접수 검토 목록",
+      "description": "반품 문의에서 주문, 품목, 실제 입고 여부를 대조할 때 사용합니다."
+    },
+    {
+      "id": "itt-purchase-request-review",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "구매 요청 준비 항목 확인",
+      "description": "구매 요청의 사양과 수량, 납기를 검토해 보완 사항을 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-supplier-corrective-action",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "공급 품질 이슈 사실표",
+      "description": "불량 문의에 대해 로트와 영향 범위를 파악할 자료가 필요할 때 사용합니다."
+    },
+    {
+      "id": "itt-capacity-handback",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "교대 근무 인계 기록",
+      "description": "교대 시 진행 중인 작업과 다음 조치를 기록할 때 사용합니다."
+    },
+    {
+      "id": "itt-service-window",
+      "group": "operations",
+      "group_name": "구매·물류·운영",
+      "title": "서비스 점검 일정 안내 준비",
+      "description": "업무 시스템의 예정 작업과 이용 영향 범위를 공지하려 할 때 사용합니다."
+    },
+    {
+      "id": "itt-file-renaming-preview",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "파일 이름 일괄 정리 미리보기",
+      "description": "복수 파일의 이름을 바꾸기 전 충돌과 이름 규칙을 점검할 때 사용합니다."
+    },
+    {
+      "id": "itt-duplicate-sorting",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "같은 파일 후보 찾기",
+      "description": "여러 폴더에서 내용을 기준으로 중복 파일을 찾고 정리안을 만들 때 사용합니다."
+    },
+    {
+      "id": "itt-ocr-data-vetting",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "사진 속 표의 읽기 결과 검토",
+      "description": "스캔 이미지에서 표를 뽑고 숫자나 날짜 오류를 확인할 때 사용합니다."
+    },
+    {
+      "id": "itt-release-note-review",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "서비스 릴리스 안내 정리",
+      "description": "변경 기록에서 사용자에게 영향을 주는 내용만 안내하려 할 때 사용합니다."
+    },
+    {
+      "id": "itt-support-triage",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "업무 시스템 오류 접수 정리",
+      "description": "지원 요청에서 재현에 필요한 정보를 모을 때 사용합니다."
+    },
+    {
+      "id": "itt-permission-review",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "권한 요청 근거 점검",
+      "description": "업무 앱이나 폴더 권한을 신청하기 전 필요한 범위를 정리할 때 사용합니다."
+    },
+    {
+      "id": "itt-backup-inventory",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "백업 목록 점검",
+      "description": "폴더의 백업 사본·갱신일을 정리하고 복구 확인을 준비할 때 사용합니다."
+    },
+    {
+      "id": "itt-handbook-finder",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "매뉴얼 속 업무 답변 찾기",
+      "description": "폴더의 여러 내부 가이드에서 한 질문의 근거를 찾을 때 사용합니다."
+    },
+    {
+      "id": "itt-file-handoff-bundle",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "파일 인계 구성 정리",
+      "description": "새 담당자가 작업 폴더를 처음 열 때 필요한 자료를 고를 때 사용합니다."
+    },
+    {
+      "id": "itt-task-safety-review",
+      "group": "digital",
+      "group_name": "디지털 작업",
+      "title": "자동화 전에 실행 영향 확인",
+      "description": "코덱스가 명령 실행이나 다중 파일 변경을 제안할 때 먼저 작업 범위를 확인하는 데 사용합니다."
+    }
+  ]
+}
