@@ -44,14 +44,22 @@
 <p>실습이 찾기 어렵다면 장 제목이나 실습 번호를 붙여 물어보세요. 같은 연결로 새 자료를 받을 수 있습니다.</p><p class="prompt">doitcodex에서 5장 프롬프트북과 정답 확인 스킬을 찾아 줘. 순서대로 무엇을 확인하면 되는지 알려 줘.</p>
 <p><a href="./mcp-test-result.txt">실제 로컬 시험 결과 읽기</a></p>
 <h2>책 스킬을 내 PC에 설치합니다</h2>
-<p><code>/mcp</code>는 연결된 서버를 보여 줍니다. 코덱스 대화 입력란의 <kbd>$</kbd>에는 이 PC에 설치한 스킬이 뜹니다. 구매 인증과 MCP 연결을 마쳤다면, 인증 화면의 <strong>실습자료 내려받기</strong>로 받은 최신 ZIP을 풀고 <code>materials</code> 폴더가 보이는 위치에서 PowerShell을 여세요.</p>
+<p><kbd>/mcp</kbd>에서 서버 연결을 확인하고 <kbd>/skills</kbd>에서 이 PC에 설치한 스킬을 찾아보세요. 구매 인증과 MCP 연결을 마쳤다면, 인증 화면의 <strong>실습자료 내려받기</strong>로 받은 ZIP을 풀고 <code>materials</code> 폴더가 보이는 위치에서 PowerShell을 여세요.</p>
 <p>아래 명령으로 실습 메뉴, 답안 점검, 번역, 작업실 스킬의 설치 위치를 먼저 확인합니다.</p>
 <p class="prompt"><code>.\materials\guides\doitcodex-install-skills.ps1 -SourceDirectory .\materials\skills -Starter -Plan</code></p>
 <p>네 스킬이 표시되면 같은 명령에서 <code>-Plan</code>을 빼고 실행하세요. 전체 업무·생활 스킬이 필요하면 <code>-Starter</code> 대신 <code>-All</code>을 사용합니다.</p>
-<h3>새 코덱스 대화에서 번호로 실습을 고릅니다</h3>
+<h3>장별 과제와 스킬 고르기</h3>
 <p>PowerShell 또는 VS Code 통합 터미널에서 아래 명령만 실행해 코덱스를 여세요.</p>
 <p class="prompt"><code>codex</code></p>
-<p>코덱스가 열리면 대화 입력란에 <kbd>/mcp</kbd>를 입력해 <code>doitcodex</code> 연결을 확인하세요. 이어 <kbd>$</kbd>를 입력해 <code>itt-practice-menu</code>를 선택하거나 <kbd>$itt-practice-menu</kbd>를 보냅니다. 메뉴가 나오면 원하는 실습 번호를 입력하세요.</p>
+<ol>
+<li>코덱스 대화 입력란에 <kbd>/mcp</kbd>를 입력해 <code>doitcodex</code> 연결을 확인하세요.</li>
+<li><kbd>/skills</kbd>에서 <code>itt-practice-menu</code>를 골라 전송하세요. <kbd>$itt-practice-menu</kbd>를 바로 보내도 됩니다.</li>
+<li><samp>*-----------</samp> 구분선이 있는 메뉴에 장 번호와 제목이 표시됩니다. 원하는 장을 고르고 <kbd>1</kbd> 과제 또는 <kbd>2</kbd> 스킬을 선택하세요.</li>
+<li>표시된 항목 번호나 ID를 골라 미리보기로 내용을 확인하세요. 진행하려면 <kbd>시작</kbd>을 입력합니다.</li>
+</ol>
+<p><kbd>오늘</kbd>은 오늘의 챌린지, <kbd>ID</kbd>는 실습 ID로 찾기, <kbd>뒤로</kbd>는 이전 메뉴, <kbd>종료</kbd>는 메뉴 닫기에 사용합니다.</p>
+<p>미리보기에서 <strong>프롬프트 예제 가져오기</strong>와 <strong>실습자료 보기</strong>를 사용할 수 있습니다. 실습을 마친 뒤에도 각각 <kbd>5</kbd>와 <kbd>6</kbd>으로 열 수 있습니다.</p>
+<p>실습을 마치면 <kbd>1</kbd> 다시 하기, <kbd>2</kbd> 따라 해 보기, <kbd>3</kbd> 결과물 확인하기, <kbd>4</kbd> 다음 예제 수행하기를 고를 수 있습니다. <kbd>4</kbd>를 누르면 다음 예제의 프롬프트를 미리 보고 <kbd>시작</kbd>으로 진행합니다.</p>
 <p>VS Code의 코덱스 패널에서도 새 대화에 같은 방식으로 스킬을 넣을 수 있습니다. 목록에 없으면 같은 Windows 계정에서 설치했는지 확인한 뒤 코덱스를 다시 여세요.</p>
 <p>내려받은 자료에서 <code>-Starter</code>가 인식되지 않으면 이전 판입니다. <code>/mcp</code>에서 <code>doitcodex</code>를 확인한 뒤 아래처럼 첫 실습을 열 수 있습니다.</p>
 <p class="prompt">doitcodex에서 01-examples의 시작 파일과 첫 힌트 한 가지만 알려 줘.</p>
